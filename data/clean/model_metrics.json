@@ -1,0 +1,53 @@
+{
+  "target": "fin22a = 1 (formal borrowing in past 12 months)",
+  "weighted_target_eda": {
+    "target": "fin22a",
+    "n_rows": 144090,
+    "missing_pct": 28.548823651884238,
+    "codes": {
+      "1.0": 10457,
+      "2.0": 92187,
+      "3.0": 120,
+      "4.0": 190,
+      "NaN": 41136
+    },
+    "unweighted_yes_pct_valid": 10.187638829351934,
+    "weighted_yes_pct_valid": 9.476461502520877,
+    "valid_n": 102644,
+    "special_and_missing_pct": {
+      "3": 0.08328128253175099,
+      "4": 0.1318620306752724,
+      "system_missing": 28.548823651884238
+    }
+  },
+  "held_out_economies": [
+    "Albania",
+    "Algeria",
+    "Benin",
+    "Bolivia",
+    "Botswana",
+    "Cambodia",
+    "Colombia",
+    "Eswatini",
+    "Gabon",
+    "Guatemala",
+    "Kenya",
+    "Kosovo",
+    "Lebanon",
+    "Namibia",
+    "Nigeria",
+    "Paraguay",
+    "Romania",
+    "Sri Lanka",
+    "Togo",
+    "Ukraine"
+  ],
+  "baseline_logistic": {
+    "roc_auc": 0.7396731675957092,
+    "pr_auc": 0.19561285045625143
+  },
+  "lightgbm_calibrated": {
+    "roc_auc": 0.7333779381721058,
+    "pr_auc": 0.19031750997227975
+  }
+}
