@@ -8,7 +8,7 @@ Team Data Vanguard, 10Alytics Global Hackathon 2026, Finance track (SDG 12).
 ## Solution
 Payback helps lenders fund clean equipment for businesses. It answers three questions:
 
-1. **Will this person likely manage a loan?** A model trained on a World Bank survey of about 145,000 people in 141 countries scores each applicant and explains why.
+1. **Will this person likely manage a loan?** A model trained on a World Bank survey of about 145,000 people in 140 countries scores each applicant and explains why.
 2. **Can the money they already waste pay for the equipment?** The applicant enters what they spend daily on fuel or lose to spoilage. Payback shows which clean-equipment loan that money could repay, and how much fuel and waste it saves.
 3. **In my country, who should I approach first?** Payback ranks groups of people (by age, gender, rural or urban, and work) in the lender's own country by how ready they are and how many of them there are.
 
