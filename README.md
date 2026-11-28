@@ -6,10 +6,11 @@ Team Data Vanguard, 10Alytics Global Hackathon 2026, Finance track (SDG 12).
 <2 to 3 lines, filled Sunday>
 
 ## Solution
-A decision aid for lenders with three features:
-1. **Readiness:** a model trained on World Bank Global Findex 2025 microdata that scores how likely an applicant profile is to use formal finance, with reasons.
-2. **Waste-to-repayment:** shows which clean-equipment loan an applicant's current fuel and spoilage spending could repay, and the resources saved.
-3. **Where to grow:** ranks countries by readiness and resource-efficiency potential.
+Payback helps lenders fund clean equipment for businesses. It answers three questions:
+
+1. **Will this person likely manage a loan?** A model trained on a World Bank survey of about 145,000 people in 141 countries scores each applicant and explains why.
+2. **Can the money they already waste pay for the equipment?** The applicant enters what they spend daily on fuel or lose to spoilage. Payback shows which clean-equipment loan that money could repay, and how much fuel and waste it saves.
+3. **In my country, who should I approach first?** Payback ranks groups of people (by age, gender, rural or urban, and work) in the lender's own country by how ready they are and how many of them there are.
 
 ## Live app
 <Streamlit link>
@@ -18,14 +19,12 @@ A decision aid for lenders with three features:
 <frozen metrics, Sunday 12 noon>
 
 ## Run locally
-```bash
-git clone <repo url>
-cd <repo name>
-conda create -n <env name> python=3.11 -y
-conda activate <env name>
-pip install -r requirements.txt
-streamlit run app/streamlit_app.py
-```
+    git clone https://github.com/dtechtitan/payback.git
+    cd payback
+    conda create -n payback_env python=3.11 -y
+    conda activate payback_env
+    pip install -r requirements.txt
+    streamlit run app/streamlit_app.py
 
 ## Data
 See `data/external/SOURCES.md`. Raw Findex microdata is not included; download it from the World Bank Microdata Library into `data/raw/`.
