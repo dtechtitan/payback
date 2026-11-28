@@ -1,0 +1,6 @@
+item,country,currency,price_total,deposit,instalment,instalment_period,term_payments,replaces,source,note
+solar_freezer_koolbuy,Nigeria,NGN,,,1500,daily,,generator fuel for freezer,https://businessday.ng/?p=992336,"advertised 'as low as' daily plan"
+solar_freezer_koolboks,Nigeria,USD,,,20,monthly,24,generator fuel for freezer,https://techcrunch.com/?p=2373602,"$10-20 monthly; deposit 20-35% (VOA)"
+solar_home_system_homeplus_max,Kenya,KES,20000,2600,,daily,480,kerosene and generator for lighting/charging,https://ke.sunking.com/product/homeplus-max-2/,"daily amount = (20000-2600)/480"
+petrol_price,Nigeria,NGN,1367,,,per_litre,,,https://businessday.ng/news/article/small-businesses-face-survival-crisis-as-fuel-hike-unstable-power-bite/,"range 1364-1370 per litre, 2026"
+sme_fuel_spend,Nigeria,NGN,,,30000,monthly,,,https://businessday.ng/?p=893147,"SEforALL: average 20000-40000 per month; midpoint used"
