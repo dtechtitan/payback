@@ -1,32 +1,34 @@
 # Payback readiness model card
 
+This document explains what the model does, what information it uses, and what its results mean in plain language.
+
 ## Current status
 
-The survey target, EDA, training run, and held-out country evaluation are complete. The logistic baseline slightly outperformed calibrated LightGBM on the held-out countries, so do not claim LightGBM is the better model.
+The survey review, training run, and evaluation on economies set aside from training are complete. The logistic regression baseline scored slightly higher than calibrated LightGBM in that evaluation.
 
 ## Intended use
 
-Estimate the likelihood that an adult reported borrowing from a formal bank or similar financial institution in the previous 12 months. This is a demonstration of financial access/readiness for lender outreach, not a creditworthiness, repayment, or default prediction. Do not use it to approve or deny loans.
+The model estimates how likely an adult is to report borrowing from a formal bank or similar financial institution in the previous 12 months. It is a demonstration of financial access for lender outreach. It does not estimate whether someone can repay a loan or will default. Do not use it to approve or deny loans.
 
 ## Target and data
 
-- Source: World Bank Global Findex 2025 individual survey, 144,090 respondents across 140 economies in the supplied CSV (the supplied project brief says 141; the file itself has 140 distinct economy codes).
+- Source: World Bank Global Findex 2025 individual survey, 144,090 respondents across 140 economies.
 - Target: `fin22a`, borrowed from a formal bank or similar financial institution in the past 12 months.
 - Codes: 1 yes, 2 no, 3 don't know, 4 refused; system-missing is also present. Only codes 1 and 2 are used for fitting.
-- Target valid yes/no responses: 102,644.
-- Unweighted yes share among valid responses: 10.19%.
-- Survey-weighted yes share among valid responses: 9.48% using `wgt`.
-- Special/missing responses: 120 don't know, 190 refused, 41,136 system-missing.
+- Valid yes/no answers: 102,644.
+- Among those valid answers, 10.19% said yes without survey weighting.
+- Applying the survey weights (`wgt`), 9.48% said yes. This weighted figure is intended to better represent the survey population.
+- Other answers: 120 don't know, 190 refused, and 41,136 system-missing.
 
 ## Predictors
 
-Application-time candidate fields are age, education, household income quintile, workforce status, financial-institution account, mobile-money account, saving, and wage receipt. `female` and `urbanicity` are held for fairness reporting and group summaries only. The target, `borrowed`, and all question-specific `fin*` variables are excluded from model inputs.
+The model uses age, education, household income group, work status, whether the person has a financial-institution or mobile-money account, saving, and wage receipt. Gender (`female`) and residence (`urbanicity`) are kept for group reporting only. The target answer and question-specific `fin*` fields are not model inputs, to prevent the answer or closely related survey questions from giving away the result.
 
-The wage receipt item has codes for payment channel, did not receive, and a combined don't-know/refused category. Its code 5 is treated as missing rather than as a real payment behavior.
+The wage receipt item includes payment method, no wages received, and a combined don't-know/refused answer. Code 5 is treated as missing information, not as a payment behavior.
 
 ## Evaluation plan
 
-`src/train.py` reserves economies as a held-out test set and holds out additional economies for probability calibration. It compares weighted ROC-AUC and PR-AUC for a weighted logistic-regression baseline and calibrated LightGBM. The script also reports weighted readiness, observed positive rate, and ROC-AUC by gender and rural/urban groups.
+The training process sets aside entire economies for testing, so test respondents come from countries not used to fit the model. It also reserves other economies to calibrate LightGBM's scores. The table compares the weighted ROC-AUC and PR-AUC scores of logistic regression and calibrated LightGBM on the held-out economies. A higher score indicates better ranking in this evaluation; it does not guarantee good results in another country or year.
 
 | Model | Held-out country weighted ROC-AUC | Held-out country weighted PR-AUC |
 |---|---:|---:|
@@ -35,10 +37,10 @@ The wage receipt item has codes for payment channel, did not receive, and a comb
 
 ## Fairness and limitations
 
-On the held-out countries, the weighted average calibrated readiness was 8.64% for women (code 1) and 10.56% for men (code 2); weighted ROC-AUC was 0.726 and 0.738, respectively. Rural respondents (urbanicity code 1) averaged 9.08% and urban respondents (code 2) 10.40%; weighted ROC-AUC was 0.727 and 0.755. There were 93 held-out respondents with missing rural/urban classification; their weighted readiness was 12.00% and weighted ROC-AUC 0.645. These gaps are descriptive, not proof of fairness.
+On the held-out economies, the model's average score was 8.64% for women and 10.56% for men; their weighted ROC-AUC scores were 0.726 and 0.738. For rural respondents the average score was 9.08%, and for urban respondents it was 10.40%; their weighted ROC-AUC scores were 0.727 and 0.755. The group with no rural/urban classification had 93 respondents, an average score of 12.00%, and weighted ROC-AUC of 0.645. These are group summaries, not proof of fairness. They can also reflect differences in the survey sample and its context.
 
-Findex is a household survey of individuals, not small-business applicants; observed past borrowing is not loan repayment. The survey's country, time, and sampling context may not match a lender's portfolio, and local validation is required before operational use.
+Findex is a survey of individuals, not small-business applicants. Reporting past borrowing does not tell us whether a loan was repaid. Countries, survey timing, and who answered may differ from a lender's customers. Further local checks are needed before any operational use.
 
 ## Reproducibility
 
-Run `python -m src.train` after installing the dependencies in `requirements.txt` and placing the World Bank CSV under `data/raw/`. Raw survey data is excluded from Git.
+The saved training results are in `data/clean/model_metrics.json`. To repeat training, install the dependencies in `requirements.txt` and place the World Bank survey CSV under `data/raw/`, then run `python -m src.train`. The raw survey data is excluded from Git.
