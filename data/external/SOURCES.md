@@ -18,4 +18,4 @@
   File: material_footprint.xlsx (series EN_MAT_FTPRPC; ALP = all materials, FOF = fossil fuels; latest year 2022). Downloaded: 28 Nov 2026
 
 ## Feature 2 prices
-- File: prices.csv. Each row lists its own source link.
+- File: prices.csv. Each row lists its own source link.  Note: this download contains regional totals only (no individual countries), so the app shows each country's energy intensity instead.
