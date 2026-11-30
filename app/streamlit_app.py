@@ -164,6 +164,15 @@ def load_presets():
     return df.dropna(subset=["instalment"]).reset_index(drop=True)
 
 
+# Daily fuel, daily spoilage, petrol price per litre, input step. NGN is Amaka's sourced case
+# (petrol price from data/external/prices.csv); USD and KES are rough examples for the presets.
+EXAMPLE_WASTE = {
+    "NGN": (3000.0, 500.0, 1367.0, 100.0),
+    "USD": (2.0, 0.35, 0.95, 0.5),
+    "KES": (150.0, 0.0, 180.0, 10.0),
+}
+
+
 with tab2:
     section("Feature 2 · Repayment check", "Can the money they waste pay for solar-powered equipment?")
     presets = load_presets()
@@ -182,15 +191,20 @@ with tab2:
             currency, inst, period = row["currency"], float(row["instalment"]), row["instalment_period"]
             term = int(row["term_payments"]) if pd.notna(row["term_payments"]) else 365
             st.caption(f"Source: {row['source']}  \nNote: {row['note']}")
+        # Starting values in each preset's own currency, so a dollar or shilling preset is not read
+        # with Amaka's naira amounts. NGN = Amaka's case; USD and KES = example values to replace.
+        d_fuel, d_spoil, d_litre, d_step = EXAMPLE_WASTE.get(currency, EXAMPLE_WASTE["NGN"])
+        if currency != "NGN":
+            st.caption(f"Fuel and spoilage below are example values in {currency}. Replace them with the applicant’s own numbers.")
         a, b = st.columns(2)
         with a:
-            fuel = st.number_input(f"Fuel spend per day ({currency})", min_value=0.0, value=3000.0, step=100.0)
+            fuel = st.number_input(f"Fuel spend per day ({currency})", min_value=0.0, value=d_fuel, step=d_step, key=f"fuel_{choice}")
             inst = st.number_input(f"Loan instalment ({currency})", min_value=0.01, value=inst, step=50.0, key=f"inst_{choice}")
             term = st.number_input("Number of payments", min_value=1, value=term, step=1, key=f"term_{choice}")
         with b:
-            spoil = st.number_input(f"Stock spoiled per day ({currency})", min_value=0.0, value=500.0, step=100.0)
+            spoil = st.number_input(f"Stock spoiled per day ({currency})", min_value=0.0, value=d_spoil, step=d_step, key=f"spoil_{choice}")
             period = st.selectbox("Paid every", list(DAYS_PER_PERIOD.keys()), index=list(DAYS_PER_PERIOD.keys()).index(period), key=f"period_{choice}")
-            litre_price = st.number_input(f"Fuel price per litre ({currency})", min_value=0.0, value=1367.0, step=10.0)
+            litre_price = st.number_input(f"Fuel price per litre ({currency})", min_value=0.0, value=d_litre, step=d_step / 10, key=f"litre_{choice}")
 
     res = waste_to_repayment(fuel, spoil, inst, period, int(term), litre_price or None)
 
@@ -295,6 +309,8 @@ with tab3:
                         card("Energy intensity", f'{c["energy_intensity"]:.2f} MJ', "energy used per $1 of GDP · World Bank", tone="orange")
                     if pd.notna(c.get("renewable_share")):
                         card("Renewable energy share", f'{c["renewable_share"]:.0f}%', "of energy used · World Bank", tone="green")
+                    if all(pd.isna(c.get(k)) for k in ["fossil_footprint_pc", "energy_intensity", "renewable_share"]):
+                        st.caption("No World Bank energy figures for this country.")
         with right:
             best, worst = g.iloc[0], g.iloc[-1]
             html(f'<div class="pb-lead">In {country}, start with <b>{best["group"].lower()}</b>: '
