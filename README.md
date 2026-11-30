@@ -15,7 +15,7 @@ Payback helps loan providers fund solar-powered equipment for businesses. It ans
 3. **In my country, who should I approach first?** Payback ranks groups of people (by age, gender, rural or urban, and work) in the loan provider's own country by how ready they are.
 
 ## Live app
-<Streamlit link>
+https://pay-back.streamlit.app
 
 ## Results
 - **Target:** borrowed from a bank or similar financial institution in the past 12 months (`fin22a`). 9.5% said yes (survey-weighted), out of 102,644 valid answers.
@@ -41,11 +41,11 @@ Full details: `docs/model_card.md`.
 | Dataset | Source: [Global Findex 2025](https://www.worldbank.org/en/publication/globalfindex) (raw file not re-shared). Processed data: `data/clean/`. Supporting country and price data: `data/external/` |
 | Notebooks and scripts | `notebooks/01_eda.ipynb`, `notebooks/02_model.ipynb`; scripts in `src/` (`clean.py`, `train.py`, `explain.py`, `repayment.py`, `country_map.py`) |
 | Machine learning model | `models/readiness.joblib`, its inputs in `models/feature_list.json`, results in `docs/model_card.md` and `data/clean/model_metrics.json` |
-| Dashboard and prototype | Live app: <Streamlit link> (code: `app/streamlit_app.py`) |
+| Dashboard and prototype | Live app: https://pay-back.streamlit.app (code: `app/streamlit_app.py`) |
 | Impact assessment | `docs/Payback_Impact_Assessment.pdf` |
 | Charts | `deck/figures/` |
 | Final presentation | `docs/Payback_Pitch_Deck.pptx` (12 slides) |
-| Demo video | <video link> |
+| Demo video | Uploaded with the hackathon submission |
 
 ## Run locally
     git clone https://github.com/dtechtitan/payback.git

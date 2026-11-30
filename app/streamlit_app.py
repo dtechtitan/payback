@@ -211,11 +211,11 @@ with tab2:
     with right:
         cov = res["coverage"]
         if cov >= 1.5:
-            verdict("yes", f"{cov}×", "Yes, fund it", "The waste covers this loan with room to spare.", "The loan pays itself back.")
+            verdict("yes", f"{cov}×", "Yes, the waste covers it", "The waste covers this loan with room to spare.", "Check the spending figures, then decide.")
         elif cov >= 1:
             verdict("maybe", f"{cov}×", "Tight", "The waste just covers this loan.", "Consider a longer term or a smaller unit.")
         else:
-            verdict("no", f"{cov}×", "No, don’t fund this loan", "The waste does not cover the repayments.", "Try a smaller unit or a longer term.")
+            verdict("no", f"{cov}×", "No, the waste doesn’t cover it", "The waste does not cover the repayments.", "Try a smaller unit or a longer term.")
         a, b = st.columns(2)
         with a:
             card("Daily waste", f"{currency} {res['daily_waste']:,.0f}", "fuel + spoiled stock", tone="orange")
